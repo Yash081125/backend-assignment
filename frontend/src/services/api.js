@@ -1,0 +1,12 @@
+import axios from "axios";
+
+const API = axios.create({
+  baseURL: "http://localhost:5000/api/v1"
+});
+
+// set token globally
+export const setToken = (token) => {
+  API.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+};
+
+export default API;
